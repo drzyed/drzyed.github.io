@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyed Achour | Enseignant-chercheur en sciences de gestion</title>
+<meta name="description" content="Page professionnelle de Zyed Achour, maître-assistant en sciences de gestion (INTES, Université de Manouba, Tunisie).">
+<style>
+  :root {
+    --text: #1f2933;
+    --muted: #5b6770;
+    --accent: #1d4e6b;
+    --line: #dde3e8;
+    --bg: #fbfcfd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
+  header { padding: 28px 0 20px; border-bottom: 2px solid var(--accent); }
+  h1 { margin: 0 0 4px; font-size: 2rem; color: var(--accent); }
+  .role { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .arabic { font-size: 1.1rem; color: var(--muted); margin: 0 0 6px; }
+  nav { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-family: Arial, sans-serif; font-size: .9rem; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .lang { float: right; font-family: Arial, sans-serif; font-size: .85rem; }
+  .lang button {
+    border: 1px solid var(--accent); background: #fff; color: var(--accent);
+    padding: 4px 10px; cursor: pointer; border-radius: 4px; margin-left: 4px;
+  }
+  .lang button.on { background: var(--accent); color: #fff; }
+  section { margin-top: 34px; }
+  h2 { font-size: 1.3rem; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  .small { color: var(--muted); font-size: .92rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  body.en .fr, body:not(.en) .en { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="lang" aria-label="Langue / Language">
+      <button id="btn-fr" class="on" type="button">FR</button>
+      <button id="btn-en" type="button">EN</button>
+    </div>
+    <h1>Dr Zyed Achour</h1>
+    <p class="arabic" lang="ar" dir="rtl">د. زياد عاشور</p>
+    <p class="role fr">Maître-assistant en sciences de gestion, INTES, Université de Manouba (Tunisie)</p>
+    <p class="role en">Senior Lecturer in Management Sciences, INTES, University of Manouba (Tunisia)</p>
+    <nav>
+      <a href="#apropos">
