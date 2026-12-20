@@ -146,7 +146,11 @@
       <button type="button" id="btn-fr" aria-pressed="false" onclick="setLang('fr')" title="Français">
         <svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg>Français
       </button>
+      <button type="button" id="btn-music" aria-pressed="false" title="Music">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;box-shadow:none"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></svg><span id="music-label" data-fr="Musique">Music</span>
+      </button>
     </div>
+    <audio id="bgm" src="musique.mp3" loop preload="auto"></audio>
     <div class="hero">
       <div>
         <p class="role first" data-fr="Maître-assistant en sciences de gestion">Senior Lecturer in Management Sciences</p>
@@ -327,6 +331,24 @@
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   if (saved === 'fr') window.setLang('fr');
+
+  // Musique de fond : active par defaut, volume doux, choix memorise
+  var a = document.getElementById('bgm'), mb = document.getElementById('btn-music');
+  a.volume = 0.3;
+  function sync() { mb.setAttribute('aria-pressed', !a.paused); mb.style.opacity = a.paused ? '.6' : '1'; }
+  function start() { var p = a.play(); if (p && p.then) p.then(sync, function () { sync(); wait(); }); else sync(); }
+  var waiting = false, evs = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
+  function go() { for (var i = 0; i < evs.length; i++) window.removeEventListener(evs[i], go, true); waiting = false; if (!userOff()) start(); }
+  function wait() { if (waiting) return; waiting = true; for (var i = 0; i < evs.length; i++) window.addEventListener(evs[i], go, true); }
+  function userOff() { try { return localStorage.getItem('music') === 'off'; } catch (e) { return false; } }
+  mb.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (a.paused) { try { localStorage.setItem('music', 'on'); } catch (x) {} start(); }
+    else { a.pause(); try { localStorage.setItem('music', 'off'); } catch (x) {} sync(); }
+  });
+  a.addEventListener('play', sync); a.addEventListener('pause', sync);
+  sync();
+  if (!userOff()) start();
 })();
 </script>
 </body>
